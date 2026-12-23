@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3ecdf">
+<title>墨台 · 长篇写文工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23a64b2a'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23fff7ec' font-family='serif'%3E墨%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo">墨</div>
+      <div><b>墨台</b><small>长篇写文工作台</small></div>
+    </div>
+    <div class="work-card">
+      <small>当前作品</small>
+      <b id="sideWorkName">示例作品：雾港来信</b>
+      <div class="work-track"><i id="sideProgress" style="width:8%"></i></div>
+      <div class="work-meta"><span id="sideChapters">3 章</span><span id="sideWords">0 字</span></div>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <button data-tab="write" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>写正文
+      </button>
+      <button data-tab="outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r=".8" fill="currentColor"/><circle cx="3" cy="12" r=".8" fill="currentColor"/><circle cx="3" cy="19" r=".8" fill="currentColor"/></svg>故事大纲
+      </button>
+      <button data-tab="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>章节体检
+      </button>
+      <button data-tab="bible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5A1.5 1.5 0 0 1 18.5 21H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h7M8 15h5"/></svg>设定与伏笔
+      </button>
+    </nav>
+    <div class="side-tip">
+      <b>本机自动保存</b><br>内容存在当前浏览器里，不上传服务器。换设备或清缓存前，记得在「⋯」里导出备份。
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar" id="topbar">
+      <div class="top-brand"><div class="logo">墨</div><b>墨台</b></div>
+      <button class="work-pill" id="workSwitch" title="切换或新建作品">
+        <span class="dot"></span><span id="workName">示例作品：雾港来信</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="top-actions">
+        <button class="icon-btn" id="fontBtn" title="切换正文字号">Aa</button>
+        <button class="icon-btn" id="themeBtn" title="切换纸色 / 墨色">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="icon-btn" id="menuBtn" title="设置与数据" style="font-size:18px;line-height:1">⋯</button>
+      </div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-tab="write" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>写正文
+    </button>
+    <button data-tab="outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r=".8" fill="currentColor"/><circle cx="3" cy="12" r=".8" fill="currentColor"/><circle cx="3" cy="19" r=".8" fill="currentColor"/></svg>大纲
+    </button>
+    <button data-tab="check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>体检
+    </button>
+    <button data-tab="bible">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5A1.5 1.5 0 0 1 18.5 21H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h7M8 15h5"/></svg>设定
+    </button>
+  </nav>
+</div>
+
+<div class="modal" id="workModal">
+  <div class="sheet">
+    <div class="sheet-head"><h3>我的作品</h3><button class="sheet-close" data-close="workModal">×</button></div>
+    <div class="sheet-list" id="workList"></div>
+    <div class="field" style="margin-bottom:8px"><label>新建一部作品</label></div>
+    <div class="new-work">
+      <input id="newWorkTitle" placeholder="输入作品名，例如：长夜行" maxlength="40">
+      <button class="btn primary" id="newWorkBtn">新建</button>
+    </div>
+    <p class="hint">每部作品独立保存章节、大纲和设定。新建后就是一个空白项目。</p>
+  </div>
+</div>
+
+<div class="modal" id="menuModal">
+  <div class="sheet">
+    <div class="sheet-head"><h3>设置与数据</h3><button class="sheet-close" data-close="menuModal">×</button></div>
+    <div class="field">
+      <label>每章目标字数</label>
+      <div class="range-inputs">
+        <input type="number" id="targetMin" inputmode="numeric" min="100" max="20000" step="50">
+        <span style="color:var(--muted)">—</span>
+        <input type="number" id="targetMax" inputmode="numeric" min="100" max="20000" step="50">
+        <span style="font-size:11px;color:var(--muted)">字</span>
+      </div>
+      <p class="hint">默认 2100–2500。写作页底部和体检页会按这个区间提示，不会改你的正文。</p>
+    </div>
+    <div class="field">
+      <label>正文字号</label>
+      <div class="font-picks" id="fontPicks">
+        <button data-set-font="16">16 px</button>
+        <button data-set-font="18">18 px</button>
+        <button data-set-font="20">20 px</button>
+        <button data-set-font="22">22 px</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>数据</label>
+      <div class="menu-actions">
+        <button class="btn" id="exportMdBtn">导出 Markdown</button>
+        <button class="btn" id="exportJsonBtn">导出备份 JSON</button>
+        <button class="btn" id="importBtn">导入备份</button>
+        <button class="btn danger" id="resetBtn">恢复示例</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <p class="hint">导出会包含全部作品。恢复示例会清空当前浏览器里的作品数据，请先导出备份。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
